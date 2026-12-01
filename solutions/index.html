@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DART Architecture - Solutions</title>
+  <title>DCTRART — Architecture, Design &amp; Visualization</title>
   <meta name="theme-color" content="#121212">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   
@@ -79,19 +79,34 @@
     .header-center a {
       color: inherit;
       text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .header-center h1 {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .header-subtitle {
+      font-size: 7.5px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 247, 0.65);
+      margin-top: 3px;
+      line-height: 1.1;
     }
     
     .header-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
       z-index: 2;
     }
     
@@ -99,6 +114,8 @@
       color: #f5f5f7;
       font-size: 16px;
       text-decoration: none;
+      display: flex;
+      align-items: center;
       transition: opacity 0.2s ease;
     }
     
@@ -106,50 +123,71 @@
       opacity: 0.6;
     }
 
-    /* HAMBURGER MENÜ */
+    /* HAMBURGER BUTONU VE AÇILIR NAVİGASYON PANELİ */
     .hamburger-btn {
-      display: none;
-      color: #fff;
-      font-size: 20px;
+      background: transparent;
+      border: none;
+      color: #f5f5f7;
+      font-size: 17px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
       z-index: 1000;
+      transition: opacity 0.2s ease;
     }
 
-    .mobile-menu-overlay {
+    .hamburger-btn:hover {
+      opacity: 0.6;
+    }
+
+    .nav-menu-overlay {
       position: absolute;
-      top: 48px; 
-      left: 0;
-      width: 100%;
-      background-color: #000000;
+      top: 48px;
+      right: 80px;
+      width: 250px;
+      background-color: #121212;
       z-index: 999;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       max-height: 0;
-      transition: max-height 0.4s ease-in-out;
+      opacity: 0;
+      border-left: 1px solid #242424;
+      border-right: 1px solid #242424;
+      border-bottom: 1px solid transparent;
+      transition: max-height 0.35s ease-in-out, opacity 0.25s ease, border-color 0.35s ease;
     }
 
-    .mobile-menu-overlay.active {
-      max-height: 250px;
-      border-top: 1px solid #222;
+    .nav-menu-overlay.active {
+      max-height: 280px;
+      opacity: 1;
+      border-top: 1px solid #242424;
+      border-bottom-color: #242424;
     }
 
-    .mobile-menu-overlay a {
-      color: #fff;
+    .nav-menu-overlay a {
+      color: rgba(245, 245, 247, 0.72);
       text-decoration: none;
-      font-size: 13px;
+      font-size: 11px;
+      font-weight: 500;
       margin: 0 24px;
-      padding: 16px 0;
+      padding: 15px 0;
       text-transform: uppercase;
       letter-spacing: 0.2em;
-      border-bottom: 1px solid #222;
-      transition: opacity 0.2s ease;
-      text-align: center;
+      border-bottom: 1px solid #222222;
+      transition: color 0.2s ease, opacity 0.2s ease;
+      text-align: right;
     }
-    
-    .mobile-menu-overlay a:first-child { margin-top: 8px; }
-    .mobile-menu-overlay a:last-child { border-bottom: none; margin-bottom: 12px; }
-    .mobile-menu-overlay a:hover { opacity: 0.6; }
+
+    .nav-menu-overlay a:first-child { margin-top: 6px; }
+    .nav-menu-overlay a:last-child { border-bottom: none; margin-bottom: 8px; }
+
+    .nav-menu-overlay a:hover,
+    .nav-menu-overlay a.active-page {
+      color: #ffffff;
+    }
 
     /* SOLUTIONS İÇERİK DÜZENİ (MASAÜSTÜ - MİRROR) */
     .solutions-container {
@@ -363,13 +401,30 @@
       display: none;
     }
 
-    /* MOBİL EKRAN KURALLARI (PROJECTS İLE AYNI) */
+    /* MOBİL EKRAN KURALLARI */
     @media (max-width: 768px) {
-      .desktop-menu { display: none !important; }
-      .hamburger-btn { display: block; position: absolute; right: 16px; }
       .site-header { padding: 0 16px; }
       .header-left .top-logo { height: 38px; }
-      .header-center h1 { font-size: 11px; letter-spacing: 0.1em; }
+      .header-center h1 { font-size: 11px; letter-spacing: 0.16em; }
+      .header-subtitle { font-size: 6px; letter-spacing: 0.12em; margin-top: 2px; }
+      .header-right { gap: 14px; }
+      .header-right a { font-size: 15px; }
+      .hamburger-btn { font-size: 18px; }
+
+      .nav-menu-overlay {
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: #000000;
+        border-left: none;
+        border-right: none;
+      }
+
+      .nav-menu-overlay a {
+        font-size: 12px;
+        padding: 16px 0;
+        text-align: center;
+      }
 
       body {
         background: #121212;
@@ -550,32 +605,31 @@
   <header class="site-header">
     <div class="header-left">
       <a href="../" aria-label="Main Page">
-        <img src="../assets/logo/dartlogoheader.svg?v=3" alt="Dart Logo" class="top-logo">
+        <img src="../assets/logo/dartlogoheader.svg?v=3" alt="DCTRART Logo" class="top-logo">
       </a>
     </div>
     
     <div class="header-center">
       <a href="../" aria-label="Main Page">
-        <h1>DART Architecture</h1>
+        <h1>DCTRART</h1>
+        <span class="header-subtitle">Architecture, Design &amp; Visualization</span>
       </a>
     </div>
 
-    <div class="header-right desktop-menu">
+    <div class="header-right">
       <a href="https://instagram.com/dctrart/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="mailto:info@dctrart.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-      <a href="https://sketch.dctrart.com" target="_blank" aria-label="Dart Sketchbook"><i class="fa-solid fa-pen-nib"></i></a>
-    </div>
-
-    <div class="hamburger-btn" onclick="toggleMobileMenu()">
-      <i class="fa-solid fa-bars"></i>
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" onclick="toggleMenu(event)" aria-label="Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
     </div>
   </header>
 
-  <div class="mobile-menu-overlay" id="mobileMenu">
-    <a href="https://instagram.com/dctrart/" target="_blank">Instagram</a>
-    <a href="mailto:info@dctrart.com">İletişim</a>
-    <a href="https://sketch.dctrart.com" target="_blank">Dart Sketchbook</a>
-  </div>
+  <nav class="nav-menu-overlay" id="navMenu" aria-label="Site Navigation">
+    <a href="../projects/">Projects</a>
+    <a href="../solutions/" class="active-page">Solutions</a>
+    <a href="../marketing/">Marketing</a>
+    <a href="https://sketch.dctrart.com" target="_blank">D.ART Sketchbook</a>
+  </nav>
 
   <main class="solutions-container">
     <!-- SAĞ TARAF (Masaüstü): Çözüm Listesi -->
@@ -667,7 +721,7 @@
     <footer class="sidebar-footer">
       <a href="../contact/">Contact</a>
       <span>|</span>
-      <a href="../about/">About Us</a>
+      <a href="../aboutus/">About Us</a>
       <span>|</span>
       <a href="../legal/">Legal</a>
     </footer>
@@ -679,10 +733,40 @@
   </main>
 
 <script>
-  function toggleMobileMenu() {
-    const menu = document.getElementById('mobileMenu');
-    menu.classList.toggle('active');
+  function toggleMenu(event) {
+    if (event) event.stopPropagation();
+    const menu = document.getElementById('navMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    const icon = btn.querySelector('i');
+    const isOpen = menu.classList.toggle('active');
+
+    btn.setAttribute('aria-expanded', isOpen);
+    icon.classList.toggle('fa-bars', !isOpen);
+    icon.classList.toggle('fa-xmark', isOpen);
   }
+
+  function closeMenu() {
+    const menu = document.getElementById('navMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    if (!menu || !menu.classList.contains('active')) return;
+    menu.classList.remove('active');
+    btn.setAttribute('aria-expanded', 'false');
+    const icon = btn.querySelector('i');
+    icon.classList.add('fa-bars');
+    icon.classList.remove('fa-xmark');
+  }
+
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('navMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    if (menu && menu.classList.contains('active') && !menu.contains(e.target) && !btn.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
 
   const IDLE_IMAGE = "../assets/icon/dartidlewait.svg";
   const LOGO_IMAGE = "../assets/logo/dartlogocons.svg";

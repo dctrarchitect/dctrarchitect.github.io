@@ -283,7 +283,8 @@
       opacity: 0;
     }
 
-    .project-viewer img {
+    .project-viewer img,
+    .project-viewer video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -295,6 +296,14 @@
       z-index: 1;
       opacity: 1;
       transition: opacity 0.25s ease-in-out;
+    }
+
+    /* Videonun tıklanmasını ve tam ekrana geçmesini engelle */
+    .project-viewer video,
+    .viewer-slider video {
+      object-position: center center;
+      pointer-events: none;
+      user-select: none;
     }
     
     .project-viewer img.is-idle {
@@ -342,7 +351,8 @@
     .viewer-slider::-webkit-scrollbar {
       display: none;
     }
-    .viewer-slider img {
+    .viewer-slider img,
+    .viewer-slider video {
       position: relative !important;
       top: auto;
       left: auto;
@@ -498,7 +508,8 @@
         object-fit: contain;
       }
 
-      .viewer-slider img {
+      .viewer-slider img,
+      .viewer-slider video {
         object-position: center center;
       }
 
@@ -668,7 +679,7 @@
           <div class="sub-menu-container">
             <button class="scroll-arrow left" onclick="scrollSubMenu(this, -1)"><i class="fa-solid fa-chevron-left"></i></button>
             <ul class="sub-menu">
-              <li class="sub-active" onclick="showContent(event, 'A porous ground-level plinth reconnectingdaily commerce and community life.','../projects/images/stratum/render1.webp')">Concept Design</li>
+              <li class="sub-active" onclick="showContent(event, 'A porous ground-level plinth reconnecting daily commerce and community life.', '../projects/video/stratum.mp4')">Concept Design</li>
               <li onclick="showContent(event, 'In the plan, courtyard systems, wind corridors, and a variety of apartment types have been prioritized. In the sections, floor-to-ceiling heights have been optimized according to the local climate.', ['../projects/images/stratum/plan.webp','../projects/images/stratum/kst.webp'])">Plans and Sections</li>
               <li onclick="showContent(event, 'High-resolution render images of local stone textures and wooden panels used on the building facade.',['../projects/images/stratum/r1.webp','../projects/images/stratum/r2.webp','../projects/images/stratum/r3.webp'])">Images & Render</li>
             </ul>
@@ -834,6 +845,7 @@
     <!-- SAĞ TARAF: Vitrin -->
     <div class="project-viewer has-logo">
       <img src="../assets/icon/dartidlewait.svg" alt="Project Preview" class="is-idle" id="singleViewerImg">
+      <video id="singleViewerVideo" muted loop playsinline disablepictureinpicture style="display: none;"></video>
       <div class="viewer-slider" id="viewerSlider" style="display: none;"></div>
       <div class="gallery-controls" id="galleryControls">
         <button type="button" onclick="slideViewer(-1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
@@ -852,12 +864,13 @@
   const IDLE_IMAGE = "../assets/icon/dartidlewait.svg";
   const LOGO_IMAGE = "../assets/logo/dartlogocons.svg";
   const isMobileView = () => window.innerWidth <= 768;
+  const isVideoSrc = (src) => typeof src === 'string' && /\.(mp4|webm|ogg)(\?.*)?$/i.test(src.trim());
 
   let mobileUnifiedMode = false;
   let mobileSlidesMeta = [];
   let mobileActiveProject = null;
 
-  // Bir projenin tüm alt başlıklarını ve görsellerini ayrıştırır
+  // Bir projenin tüm alt başlıklarını ve görsellerini/videolarını ayrıştırır
   function parseProjectTabs(projectItem) {
     const lis = Array.from(projectItem.querySelectorAll('.sub-menu li'));
     return lis.map((li, index) => {
@@ -883,19 +896,20 @@
     });
   }
 
-  // Mobilde aktif projenin tüm başlıklarındaki görselleri tek kaydırma hattında birleştirir
+  // Mobilde aktif projenin tüm başlıklarındaki medya öğelerini tek kaydırma hattında birleştirir
   function openMobileUnifiedProject(projectItem) {
     const viewer = document.querySelector('.project-viewer');
     const viewerImg = document.getElementById('singleViewerImg');
+    const viewerVideo = document.getElementById('singleViewerVideo');
     const slider = document.getElementById('viewerSlider');
     const controls = document.getElementById('galleryControls');
     const counter = document.getElementById('galleryCounter');
 
     const tabs = parseProjectTabs(projectItem);
-    const hasAnyRealImage = tabs.some(t => t.images.length > 0);
+    const hasAnyRealMedia = tabs.some(t => t.images.length > 0);
 
-    // Projede hiç görsel yoksa standart logo gösterimine dön
-    if (!hasAnyRealImage) {
+    // Projede hiç medya yoksa standart logo gösterimine dön
+    if (!hasAnyRealMedia) {
       mobileUnifiedMode = false;
       mobileSlidesMeta = [];
       mobileActiveProject = null;
@@ -913,6 +927,7 @@
         mobileSlidesMeta.push({
           src,
           isLogo: src === LOGO_IMAGE,
+          isVideo: isVideoSrc(src),
           tabIndex: tab.index,
           localIndex: localIdx,
           tabTotal: tabImgs.length,
@@ -926,11 +941,19 @@
     const startSlideIndex = Math.max(0, mobileSlidesMeta.findIndex(s => s.tabIndex === initialTabIndex));
 
     viewerImg.style.display = 'none';
+    if (viewerVideo) {
+      viewerVideo.pause();
+      viewerVideo.style.display = 'none';
+      viewerVideo.removeAttribute('src');
+    }
     viewer.classList.remove('has-logo');
 
-    slider.innerHTML = mobileSlidesMeta.map((slide, i) => `
-      <img src="${slide.src}" alt="Project Slide ${i + 1}" class="${slide.isLogo ? 'is-slider-logo' : ''}" onerror="this.src='${LOGO_IMAGE}'; this.classList.add('is-slider-logo');">
-    `).join('');
+    slider.innerHTML = mobileSlidesMeta.map((slide, i) => {
+      if (slide.isVideo) {
+        return `<video src="${slide.src}" poster="../projects/images/stratum/render1.webp" autoplay muted loop playsinline disablepictureinpicture></video>`;
+      }
+      return `<img src="${slide.src}" alt="Project Slide ${i + 1}" class="${slide.isLogo ? 'is-slider-logo' : ''}" onerror="this.src='${LOGO_IMAGE}'; this.classList.add('is-slider-logo');">`;
+    }).join('');
 
     slider.style.display = 'flex';
     slider.style.scrollBehavior = 'auto';
@@ -942,6 +965,17 @@
     function syncMobileSlideUI(slideIdx) {
       const meta = mobileSlidesMeta[slideIdx];
       if (!meta) return;
+
+      // Aktif slayt video ise oynat, değilse duraklat
+      Array.from(slider.children).forEach((el, idx) => {
+        if (el.tagName === 'VIDEO') {
+          if (idx === slideIdx) {
+            el.play().catch(() => {});
+          } else {
+            el.pause();
+          }
+        }
+      });
 
       // Sayaç ve kontrolleri ilgili başlığın görsel sayısına göre güncelle
       if (meta.tabTotal > 1) {
@@ -985,6 +1019,7 @@
   function setViewerImage(src) {
     const viewer = document.querySelector('.project-viewer');
     const viewerImg = document.getElementById('singleViewerImg');
+    const viewerVideo = document.getElementById('singleViewerVideo');
     const slider = document.getElementById('viewerSlider');
     const controls = document.getElementById('galleryControls');
     const counter = document.getElementById('galleryCounter');
@@ -996,6 +1031,11 @@
 
     // Masaüstünde birden fazla görsel (dizi) gönderildiyse kaydırılabilir galeriyi aç
     if (Array.isArray(src) && src.length > 1) {
+      if (viewerVideo) {
+        viewerVideo.pause();
+        viewerVideo.style.display = 'none';
+        viewerVideo.removeAttribute('src');
+      }
       viewerImg.style.display = 'none';
       viewer.classList.remove('has-logo');
 
@@ -1018,7 +1058,7 @@
       return;
     }
 
-    // Tek görsel veya dizi içinde 1 eleman varsa normal moda dön
+    // Slider ve kontrolleri kapat
     if (slider) {
       slider.style.display = 'none';
       slider.innerHTML = '';
@@ -1027,9 +1067,44 @@
     if (controls) {
       controls.classList.remove('visible');
     }
-    viewerImg.style.display = 'block';
 
     const singleSrc = Array.isArray(src) ? src[0] : src;
+
+    // Tekil video gösterimi (.mp4 / .webm / .ogg)
+    if (isVideoSrc(singleSrc) && viewerVideo) {
+      viewerImg.style.display = 'none';
+      viewer.classList.remove('has-logo');
+
+      viewerVideo.style.opacity = '0';
+      viewerVideo.style.display = 'block';
+      viewerVideo.poster = '../projects/images/stratum/render1.webp';
+      viewerVideo.src = singleSrc;
+      viewerVideo.muted = true;
+      viewerVideo.loop = true;
+      viewerVideo.playsInline = true;
+
+      viewerVideo.play().catch(() => {});
+      setTimeout(() => {
+        viewerVideo.style.opacity = '1';
+      }, 50);
+
+      viewerVideo.onerror = () => {
+        viewerVideo.style.display = 'none';
+        setViewerImage('../projects/images/stratum/render1.webp');
+      };
+      return;
+    }
+
+    // Video değilse videoyu durdurup gizle
+    if (viewerVideo) {
+      viewerVideo.pause();
+      viewerVideo.style.display = 'none';
+      viewerVideo.removeAttribute('src');
+      viewerVideo.load();
+    }
+
+    viewerImg.style.display = 'block';
+
     let targetSrc = singleSrc;
     let mode = 'image';
 
@@ -1135,7 +1210,7 @@
       displayParagraph.textContent = text;
     }
 
-    // Mobilde alt başlığa dokunulduğunda birleşik galeride ilgili başlığın ilk görseline kaydır
+    // Mobilde alt başlığa dokunulduğunda birleşik galeride ilgili başlığın ilk öğesine kaydır
     if (isMobileView() && mobileUnifiedMode && mobileActiveProject === projectItem) {
       const lis = Array.from(projectItem.querySelectorAll('.sub-menu li'));
       const targetTabIndex = lis.indexOf(event.target);

@@ -837,7 +837,7 @@
     <footer class="sidebar-footer">
       <a href="../contact/">Contact</a>
       <span>|</span>
-      <a href="../about/">About Us</a>
+      <a href="../aboutus/">About Us</a>
       <span>|</span>
       <a href="../legal/">Legal</a>
     </footer>
@@ -845,7 +845,7 @@
     <!-- SAĞ TARAF: Vitrin -->
     <div class="project-viewer has-logo">
       <img src="../assets/icon/dartidlewait.svg" alt="Project Preview" class="is-idle" id="singleViewerImg">
-      <video id="singleViewerVideo" muted loop playsinline disablepictureinpicture style="display: none;"></video>
+      <video id="singleViewerVideo" preload="auto" muted loop playsinline disablepictureinpicture style="display: none;"></video>
       <div class="viewer-slider" id="viewerSlider" style="display: none;"></div>
       <div class="gallery-controls" id="galleryControls">
         <button type="button" onclick="slideViewer(-1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
@@ -870,7 +870,6 @@
   let mobileSlidesMeta = [];
   let mobileActiveProject = null;
 
-  // Bir projenin tüm alt başlıklarını ve görsellerini/videolarını ayrıştırır
   function parseProjectTabs(projectItem) {
     const lis = Array.from(projectItem.querySelectorAll('.sub-menu li'));
     return lis.map((li, index) => {
@@ -896,7 +895,6 @@
     });
   }
 
-  // Mobilde aktif projenin tüm başlıklarındaki medya öğelerini tek kaydırma hattında birleştirir
   function openMobileUnifiedProject(projectItem) {
     const viewer = document.querySelector('.project-viewer');
     const viewerImg = document.getElementById('singleViewerImg');
@@ -908,7 +906,6 @@
     const tabs = parseProjectTabs(projectItem);
     const hasAnyRealMedia = tabs.some(t => t.images.length > 0);
 
-    // Projede hiç medya yoksa standart logo gösterimine dön
     if (!hasAnyRealMedia) {
       mobileUnifiedMode = false;
       mobileSlidesMeta = [];
@@ -950,7 +947,7 @@
 
     slider.innerHTML = mobileSlidesMeta.map((slide, i) => {
       if (slide.isVideo) {
-        return `<video src="${slide.src}" poster="../projects/images/stratum/render1.webp" autoplay muted loop playsinline disablepictureinpicture></video>`;
+        return `<video src="${slide.src}" preload="auto" autoplay muted loop playsinline disablepictureinpicture></video>`;
       }
       return `<img src="${slide.src}" alt="Project Slide ${i + 1}" class="${slide.isLogo ? 'is-slider-logo' : ''}" onerror="this.src='${LOGO_IMAGE}'; this.classList.add('is-slider-logo');">`;
     }).join('');
@@ -966,9 +963,10 @@
       const meta = mobileSlidesMeta[slideIdx];
       if (!meta) return;
 
-      // Aktif slayt video ise oynat, değilse duraklat
       Array.from(slider.children).forEach((el, idx) => {
         if (el.tagName === 'VIDEO') {
+          el.defaultMuted = true;
+          el.muted = true;
           if (idx === slideIdx) {
             el.play().catch(() => {});
           } else {
@@ -977,7 +975,6 @@
         }
       });
 
-      // Sayaç ve kontrolleri ilgili başlığın görsel sayısına göre güncelle
       if (meta.tabTotal > 1) {
         const cur = String(meta.localIndex + 1).padStart(2, '0');
         const tot = String(meta.tabTotal).padStart(2, '0');
@@ -987,7 +984,6 @@
         controls.classList.remove('visible');
       }
 
-      // Başlık değiştiyse alt menüyü ve açıklama metnini kaydırarak güncelle
       const currentActive = projectItem.querySelector('.sub-menu li.sub-active');
       const targetLi = tabs[meta.tabIndex]?.li;
       if (targetLi && currentActive !== targetLi) {
@@ -1029,7 +1025,6 @@
     mobileSlidesMeta = [];
     mobileActiveProject = null;
 
-    // Masaüstünde birden fazla görsel (dizi) gönderildiyse kaydırılabilir galeriyi aç
     if (Array.isArray(src) && src.length > 1) {
       if (viewerVideo) {
         viewerVideo.pause();
@@ -1058,7 +1053,6 @@
       return;
     }
 
-    // Slider ve kontrolleri kapat
     if (slider) {
       slider.style.display = 'none';
       slider.innerHTML = '';
@@ -1070,32 +1064,36 @@
 
     const singleSrc = Array.isArray(src) ? src[0] : src;
 
-    // Tekil video gösterimi (.mp4 / .webm / .ogg)
     if (isVideoSrc(singleSrc) && viewerVideo) {
       viewerImg.style.display = 'none';
       viewer.classList.remove('has-logo');
 
-      viewerVideo.style.opacity = '0';
-      viewerVideo.style.display = 'block';
-      viewerVideo.poster = '../projects/images/stratum/render1.webp';
-      viewerVideo.src = singleSrc;
-      viewerVideo.muted = true;
-      viewerVideo.loop = true;
-      viewerVideo.playsInline = true;
-
-      viewerVideo.play().catch(() => {});
-      setTimeout(() => {
-        viewerVideo.style.opacity = '1';
-      }, 50);
-
       viewerVideo.onerror = () => {
+        console.error('Video yüklenemedi:', singleSrc, viewerVideo.error);
         viewerVideo.style.display = 'none';
         setViewerImage('../projects/images/stratum/render1.webp');
       };
+
+      viewerVideo.onloadeddata = () => {
+        viewerVideo.style.opacity = '1';
+        viewerVideo.play().catch(() => {});
+      };
+
+      viewerVideo.style.opacity = '0';
+      viewerVideo.style.display = 'block';
+      viewerVideo.removeAttribute('poster');
+      viewerVideo.defaultMuted = true;
+      viewerVideo.muted = true;
+      viewerVideo.loop = true;
+      viewerVideo.playsInline = true;
+      viewerVideo.setAttribute('muted', '');
+      viewerVideo.setAttribute('playsinline', '');
+      viewerVideo.src = singleSrc;
+      viewerVideo.load();
+      viewerVideo.play().catch(() => {});
       return;
     }
 
-    // Video değilse videoyu durdurup gizle
     if (viewerVideo) {
       viewerVideo.pause();
       viewerVideo.style.display = 'none';
@@ -1210,7 +1208,6 @@
       displayParagraph.textContent = text;
     }
 
-    // Mobilde alt başlığa dokunulduğunda birleşik galeride ilgili başlığın ilk öğesine kaydır
     if (isMobileView() && mobileUnifiedMode && mobileActiveProject === projectItem) {
       const lis = Array.from(projectItem.querySelectorAll('.sub-menu li'));
       const targetTabIndex = lis.indexOf(event.target);

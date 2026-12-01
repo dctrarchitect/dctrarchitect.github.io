@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DART Architecture</title>
+  <title>DCTRART — Architecture, Design &amp; Visualization</title>
   <meta name="description" content="Independent architectural design and 3D visualization studio crafting spatial concepts, architectural projects, and curated digital assets.">
-  <meta property="og:title" content="DART Architecture">
+  <meta property="og:title" content="DCTRART — Architecture, Design &amp; Visualization">
   <meta property="og:description" content="Independent architectural design and 3D visualization studio crafting spatial concepts, architectural projects, and curated digital assets.">
   <meta property="og:url" content="https://www.dctrart.com/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="[https://www.dctrart.com/assets/](https://www.dctrart.com/assets/logo/dartlogotitle)...">
+  <meta property="og:image" content="https://www.dctrart.com/assets/logo/dartlogotitle.svg">
   <meta name="theme-color" content="#121212">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="icon" type="image/svg+xml" href="assets/logo/dartlogotitle.svg?v=2">
@@ -92,13 +92,28 @@
     .header-center a {
       color: inherit;
       text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .header-center h1 {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .header-subtitle {
+      font-size: 7.5px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 247, 0.65);
+      margin-top: 3px;
+      line-height: 1.1;
     }
     
     .header-right {
@@ -294,7 +309,8 @@
       .hamburger-btn { display: block; position: absolute; right: 16px; }
       .site-header { padding: 0 16px; }
       .header-left .top-logo { height: 38px; }
-      .header-center h1 { font-size: 11px; letter-spacing: 0.1em; }
+      .header-center h1 { font-size: 11px; letter-spacing: 0.16em; }
+      .header-subtitle { font-size: 6px; letter-spacing: 0.12em; margin-top: 2px; }
 
       body {
         background: var(--bg-color);
@@ -341,20 +357,21 @@
   <header class="site-header">
     <div class="header-left">
       <a href="./" aria-label="Main Page">
-        <img src="assets/logo/dartlogoheader.svg?v=3" alt="Dart Logo" class="top-logo">
+        <img src="assets/logo/dartlogoheader.svg?v=3" alt="DCTRART Logo" class="top-logo">
       </a>
     </div>
     
     <div class="header-center">
       <a href="./" aria-label="Main Page">
-        <h1>DART Architecture</h1>
+        <h1>DCTRART</h1>
+        <span class="header-subtitle">Architecture, Design &amp; Visualization</span>
       </a>
     </div>
 
     <div class="header-right desktop-menu">
       <a href="https://instagram.com/dctrart/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
       <a href="mailto:info@dctrart.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-      <a href="https://sketch.dctrart.com" target="_blank" aria-label="Dart Sketchbook"><i class="fa-solid fa-pen-nib"></i></a>
+      <a href="https://sketch.dctrart.com" target="_blank" aria-label="D.ART Sketchbook"><i class="fa-solid fa-pen-nib"></i></a>
     </div>
 
     <div class="hamburger-btn" onclick="toggleMobileMenu()">
@@ -365,7 +382,7 @@
   <div class="mobile-menu-overlay" id="mobileMenu">
     <a href="https://instagram.com/dctrart/" target="_blank">Instagram</a>
     <a href="mailto:info@dctrart.com">İletişim</a>
-    <a href="https://sketch.dctrart.com" target="_blank">Dart Sketchbook</a>
+    <a href="https://sketch.dctrart.com" target="_blank">D.ART Sketchbook</a>
   </div>
 
   <main class="home-stage">
@@ -376,7 +393,7 @@
 
     <!-- MERKEZ: DÖNEN LOGO VE SAYFA LİNKLERİ -->
     <div class="center-hub">
-      <img src="assets/logo/dartlogoblack.svg" alt="DART Emblem" class="brand-emblem">
+      <img src="assets/logo/dartlogoblack.svg" alt="DCTRART Emblem" class="brand-emblem">
       
       <nav class="main-nav">
         <a href="projects/">Projects</a>

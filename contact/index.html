@@ -207,7 +207,7 @@
       height: calc(100dvh - 48px);
       position: relative;
       overflow-y: auto;
-      padding: 40px 24px 28px 24px;
+      padding: 36px 24px 24px 24px;
     }
 
     /* Arka Plan Silüet Logo */
@@ -223,14 +223,16 @@
       z-index: 0;
     }
 
-    .contact-content {
-      max-width: 760px;
+    /* İKİ SÜTUNLU İLETİŞİM VE GERİ ARAMA DÜZENİ */
+    .contact-split {
+      max-width: 780px;
       width: 100%;
       margin: auto 0;
       z-index: 2;
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 44px;
+      align-items: start;
     }
 
     .section-tag {
@@ -242,13 +244,18 @@
       margin-bottom: 14px;
     }
 
+    .contact-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
     .contact-hero h2 {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 500;
-      line-height: 1.4;
-      color: #333333;
-      margin-bottom: 24px;
-      max-width: 600px;
+      line-height: 1.45;
+      color: #222222;
+      margin-bottom: 20px;
     }
 
     /* E-POSTA ETKİLEŞİM SATIRI */
@@ -256,17 +263,17 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
     .email-link {
-      font-size: clamp(24px, 3.5vw, 34px);
+      font-size: 20px;
       font-weight: 600;
       color: #121212;
       text-decoration: none;
       letter-spacing: -0.01em;
       border-bottom: 1.5px solid #121212;
-      padding-bottom: 3px;
+      padding-bottom: 2px;
       transition: opacity 0.2s ease;
     }
 
@@ -279,58 +286,52 @@
       border: 1px solid rgba(18, 18, 18, 0.25);
       color: #121212;
       font-family: inherit;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 8px 14px;
+      padding: 6px 11px;
       cursor: pointer;
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .copy-btn:hover {
-      background-color: #121212;
-      color: #f5f5f7;
-      border-color: #121212;
-    }
-
+    .copy-btn:hover,
     .copy-btn.copied {
       background-color: #121212;
       color: #f5f5f7;
       border-color: #121212;
     }
 
-    /* 3 SÜTUNLU İLETİŞİM DETAYLARI */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      padding-top: 28px;
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 22px;
       border-top: 1px solid rgba(18, 18, 18, 0.15);
     }
 
     .contact-col h3 {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: #121212;
-      margin-bottom: 10px;
+      margin-bottom: 7px;
     }
 
     .contact-col p {
       font-size: 12px;
-      line-height: 1.65;
+      line-height: 1.6;
       color: #555555;
     }
 
     .social-links {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .social-links a {
@@ -353,6 +354,111 @@
       color: #777777;
     }
 
+    /* SAĞ SÜTUN: MİNİMAL GERİ ARAMA / İLETİŞİM KUTUSU */
+    .callback-box {
+      border-left: 1px solid rgba(18, 18, 18, 0.14);
+      padding-left: 36px;
+    }
+
+    .callback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(18, 18, 18, 0.22);
+      padding: 8px 0;
+      font-family: inherit;
+      font-size: 12px;
+      color: #121212;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-group input::placeholder,
+    .field-group textarea::placeholder {
+      color: #777777;
+      font-weight: 400;
+    }
+
+    .field-group select {
+      color: #555555;
+      cursor: pointer;
+    }
+
+    .field-group select:valid {
+      color: #121212;
+    }
+
+    .field-group textarea {
+      resize: vertical;
+      min-height: 54px;
+      max-height: 110px;
+      line-height: 1.5;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-bottom-color: #121212;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .submit-btn {
+      background-color: #121212;
+      color: #f5f5f7;
+      border: 1px solid #121212;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: transparent;
+      color: #121212;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      font-size: 11px;
+      color: #444444;
+      line-height: 1.4;
+    }
+
     /* ALT ÜÇLÜ NAVİGASYON (Contact | About Us | Legal) */
     .sub-footer {
       z-index: 2;
@@ -360,7 +466,7 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      padding-top: 24px;
+      padding-top: 20px;
       font-size: 11px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
@@ -417,25 +523,32 @@
       }
 
       .page-wrapper {
-        padding: 32px 22px 24px 22px;
+        padding: 28px 22px 24px 22px;
       }
 
       .bg-watermark {
         width: 240px;
       }
 
-      .contact-content {
-        gap: 28px;
+      .contact-split {
+        grid-template-columns: 1fr;
+        gap: 32px;
       }
 
       .contact-hero h2 {
-        font-size: 19px;
+        font-size: 18px;
       }
 
-      .contact-grid {
+      .callback-box {
+        border-left: none;
+        border-top: 1px solid rgba(18, 18, 18, 0.15);
+        padding-left: 0;
+        padding-top: 26px;
+      }
+
+      .form-row-2 {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding-top: 22px;
+        gap: 15px;
       }
 
       .sub-footer {
@@ -480,36 +593,73 @@
   <main class="page-wrapper">
     <img src="../assets/logo/dartlogoblack.svg" alt="" class="bg-watermark">
 
-    <section class="contact-content">
-      <div class="contact-hero">
-        <div class="section-tag">Contact</div>
-        <h2>For architectural commissions, 3D visualization inquiries, and international collaborations.</h2>
-        
-        <div class="email-row">
-          <a href="mailto:info@dctrart.com" class="email-link">info@dctrart.com</a>
-          <button class="copy-btn" id="copyBtn" onclick="copyEmail()">
-            <i class="fa-regular fa-copy"></i>
-            <span id="copyText">Copy</span>
-          </button>
+    <section class="contact-split">
+      <!-- SOL SÜTUN: DOĞRUDAN İLETİŞİM BİLGİLERİ -->
+      <div class="contact-info-col">
+        <div class="contact-hero">
+          <div class="section-tag">Contact</div>
+          <h2>For architectural commissions, 3D visualization inquiries, and international collaborations.</h2>
+          
+          <div class="email-row">
+            <a href="mailto:info@dctrart.com" class="email-link">info@dctrart.com</a>
+            <button type="button" class="copy-btn" id="copyBtn" onclick="copyEmail()">
+              <i class="fa-regular fa-copy"></i>
+              <span id="copyText">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-meta">
+          <div class="contact-col">
+            <h3>Platforms</h3>
+            <div class="social-links">
+              <a href="https://instagram.com/dctrart/" target="_blank">Instagram (@dctrart) <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="https://sketch.dctrart.com" target="_blank">D.ART Sketchbook <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+          <div class="contact-col">
+            <h3>Studio Base</h3>
+            <p>Ankara, Turkey — Available for remote global collaborations.</p>
+          </div>
         </div>
       </div>
 
-      <div class="contact-grid">
-        <div class="contact-col">
-          <h3>Inquiries</h3>
-          <p>Project briefs, timeline estimates, and custom visualization requests are reviewed directly via email.</p>
-        </div>
-        <div class="contact-col">
-          <h3>Platforms</h3>
-          <div class="social-links">
-            <a href="https://instagram.com/dctrart/" target="_blank">Instagram (@dctrart) <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-            <a href="https://sketch.dctrart.com" target="_blank">D.ART Sketchbook <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <!-- SAĞ SÜTUN: GERİ ARAMA / PROJE TALEBİ KUTUSU -->
+      <div class="callback-box">
+        <div class="section-tag">Request a Callback</div>
+        <form class="callback-form" id="callbackForm" onsubmit="handleInquirySubmit(event)">
+          <div class="form-row-2">
+            <div class="field-group">
+              <input type="text" name="name" placeholder="Name / Studio *" required>
+            </div>
+            <div class="field-group">
+              <input type="tel" name="phone" placeholder="Phone Number">
+            </div>
           </div>
-        </div>
-        <div class="contact-col">
-          <h3>Studio Base</h3>
-          <p>Ankara, Turkey<br>Available for remote global collaborations.</p>
-        </div>
+
+          <div class="field-group">
+            <input type="email" name="email" placeholder="Email Address *" required>
+          </div>
+
+          <div class="field-group">
+            <select name="subject" required>
+              <option value="" disabled selected>Select Inquiry Scope *</option>
+              <option value="Architectural Design">Architectural Design</option>
+              <option value="3D Visualization">3D Visualization</option>
+              <option value="Competition / Collaboration">Competition / Collaboration</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <textarea name="message" placeholder="Brief project note or preferred call time *" required></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="submit-btn" id="submitBtn">Send</button>
+            <span class="form-status" id="formStatus"></span>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -571,6 +721,60 @@
         text.textContent = 'Copy';
       }, 2000);
     });
+  }
+
+  // Web3Forms'tan aldığın anahtarı buraya yapıştırdığında form arka plandan doğrudan mail gönderir.
+  const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+
+  async function handleInquirySubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const submitBtn = document.getElementById('submitBtn');
+    const status = document.getElementById('formStatus');
+    const formData = new FormData(form);
+
+    const name = formData.get('name');
+    const phone = formData.get('phone') || 'Not provided';
+    const email = formData.get('email');
+    const subject = formData.get('subject');
+    const message = formData.get('message');
+
+    // Anahtar henüz girilmediyse hazır dolu mail istemcisini aç
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+      const mailSubject = encodeURIComponent(`[DCTRART Inquiry] ${subject} — ${name}`);
+      const mailBody = encodeURIComponent(
+        `Name / Studio: ${name}\nEmail: ${email}\nPhone: ${phone}\nScope: ${subject}\n\nMessage:\n${message}`
+      );
+      window.location.href = `mailto:info@dctrart.com?subject=${mailSubject}&body=${mailBody}`;
+      status.textContent = 'Opening your mail client...';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    status.textContent = 'Sending...';
+
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+    formData.append('from_name', 'DCTRART Website');
+    formData.append('subject', `[DCTRART] ${subject} — ${name}`);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        status.textContent = 'Received. We will get back to you shortly.';
+        form.reset();
+      } else {
+        status.textContent = 'Could not send. Please email info@dctrart.com directly.';
+      }
+    } catch (error) {
+      status.textContent = 'Network error. Please email info@dctrart.com directly.';
+    } finally {
+      submitBtn.disabled = false;
+    }
   }
 </script>
 
